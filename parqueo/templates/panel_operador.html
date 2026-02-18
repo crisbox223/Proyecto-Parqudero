@@ -1,0 +1,51 @@
+{% extends "parqueo/base_panel.html" %}
+{% load static %}
+
+{% block content %}
+<h2>Panel del Operador</h2>
+
+<!-- Formulario de búsqueda -->
+<form method="get" action="">
+    <input type="text" name="placa" placeholder="Buscar por placa" value="{{ request.GET.placa }}">
+    <button type="submit">Buscar</button>
+</form>
+
+<hr>
+
+<h3>Vehículos Activos</h3>
+
+{% if vehiculos %}
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Placa</th>
+            <th>Tipo</th>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Hora de Entrada</th>
+            <th>Mensualidad</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for v in vehiculos %}
+        <tr>
+            <td>{{ v.placa }}</td>
+            <td>{{ v.tipo }}</td>
+            <td>{{ v.registrado_por.get_full_name }}</td>
+            <td>{{ v.registrado_por.telefono }}</td>
+            <td>{{ v.hora_entrada|date:"H:i d/m/Y" }}</td>
+            <td>{% if v.es_mensual %}Sí{% else %}No{% endif %}</td>
+            <td>
+                <a href="{% url 'registrar_salida' v.id %}">Registrar Salida</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p>Total recaudado hoy: $ {{ total_recaudado|floatformat:0 }}</p>
+{% else %}
+<p>No hay vehículos activos.</p>
+{% endif %}
+
+{% endblock %}

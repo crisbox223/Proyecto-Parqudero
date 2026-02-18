@@ -1,0 +1,53 @@
+{% extends "parqueo/base_panel.html" %}
+{% load static %}
+
+{% block content %}
+<h2>Registrar Entrada de Vehículo</h2>
+
+{% if error %}
+    <p style="color:red">{{ error }}</p>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    <!-- Campo placa -->
+    <div>
+        <label for="placa">Placa:</label>
+        <input type="text" id="placa" name="placa" required autofocus>
+    </div>
+
+    <!-- Si existe info_vehiculo, mostramos datos automáticamente -->
+    {% if info_vehiculo %}
+        <h3>Vehículo encontrado:</h3>
+        <ul>
+            <li>Placa: {{ info_vehiculo.placa }}</li>
+            <li>Tipo: {{ info_vehiculo.tipo }}</li>
+            <li>Nombre: {{ info_vehiculo.nombre }}</li>
+            <li>Teléfono: {{ info_vehiculo.telefono }}</li>
+        </ul>
+        <button type="submit">Registrar Entrada</button>
+
+    <!-- Vehículo nuevo -->
+    {% else %}
+        <h3>Vehículo nuevo:</h3>
+        <div>
+            <label for="tipo">Tipo:</label>
+            <select id="tipo" name="tipo" required>
+                <option value="moto">Moto</option>
+                <option value="carro">Carro</option>
+            </select>
+        </div>
+        <div>
+            <label for="nombre">Nombre del propietario:</label>
+            <input type="text" id="nombre" name="nombre" required>
+        </div>
+        <div>
+            <label for="telefono">Número de contacto:</label>
+            <input type="text" id="telefono" name="telefono" required>
+        </div>
+        <button type="submit">Registrar Entrada</button>
+    {% endif %}
+
+</form>
+{% endblock %}

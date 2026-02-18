@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel {{ usuario.rol|capfirst }}</title>
+</head>
+<body>
+    <h1>Bienvenido, {{ usuario.first_name }} {{ usuario.last_name }}</h1>
+    <p>Contenido exclusivo para {{ usuario.rol }}.</p>
+    <p>Estás accediendo como: <strong>{{ usuario.rol }}</strong></p>
+    
+    <nav>
+        {% if usuario.rol == 'operador' %}
+            <a href="{% url 'registrar_entrada' %}">Registrar Entrada</a> |
+            <a href="{% url 'panel_operador' %}">Panel de Vehículos</a>
+        {% elif usuario.rol == 'mensualidad' %}
+            <a href="{% url 'panel_mensualidad' %}">Administrar Mensualidades</a>
+        {% elif usuario.rol == 'administrador' %}
+            <a href="{% url 'panel_administrador' %}">Panel Admin</a>
+        {% endif %}
+        | <a href="{% url 'logout' %}">Cerrar sesión</a>
+    </nav>
+
+    <hr>
+
+    <!-- Aquí puedes agregar contenido específico del rol -->
+    {% block contenido %}{% endblock %}
+</body>
+</html>

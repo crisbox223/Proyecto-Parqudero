@@ -1,0 +1,47 @@
+{% extends "parqueo/base_panel.html" %}
+{% load static %}
+
+{% block contenido %}
+<h2>Panel del Administrador</h2>
+
+<!-- Estadísticas rápidas -->
+<h3>Resumen del Parqueadero</h3>
+<ul>
+    <li>Total de vehículos registrados hoy: {{ total_vehiculos_hoy }}</li>
+    <li>Total recaudado hoy: $ {{ total_recaudado|floatformat:0 }}</li>
+    <li>Vehículos activos actualmente: {{ vehiculos_activos }}</li>
+    <li>Total de usuarios registrados: {{ total_usuarios }}</li>
+</ul>
+
+<hr>
+
+<!-- Tabla de usuarios (solo info básica) -->
+<h3>Usuarios del Sistema</h3>
+{% if usuarios %}
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Rol</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Activo</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for u in usuarios %}
+        <tr>
+            <td>{{ u.first_name }} {{ u.last_name }}</td>
+            <td>{{ u.rol|capfirst }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.email }}</td>
+            <td>{% if u.is_active %}Sí{% else %}No{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay usuarios registrados.</p>
+{% endif %}
+
+{% endblock %}

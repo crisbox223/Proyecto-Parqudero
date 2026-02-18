@@ -1,0 +1,45 @@
+{% extends "parqueo/base_panel.html" %}
+
+{% block contenido %}
+<h2>Panel Operador</h2>
+
+<p>Vehículos registrados hoy:</p>
+
+{% if vehiculos_hoy %}
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Placa</th>
+                <th>Tipo</th>
+                <th>Hora de Entrada</th>
+                <th>Hora de Salida</th>
+                <th>Valor Pagado</th>
+                <th>Activo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for vehiculo in vehiculos_hoy %}
+            <tr>
+                <td>{{ vehiculo.placa }}</td>
+                <td>{{ vehiculo.tipo|capfirst }}</td>
+                <td>{{ vehiculo.hora_entrada|date:"H:i d/m/Y" }}</td>
+                <td>
+                    {% if vehiculo.hora_salida %}
+                        {{ vehiculo.hora_salida|date:"H:i d/m/Y" }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>{{ vehiculo.valor_formateado }}</td>
+                <td>{{ vehiculo.activo }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p><strong>Total recaudado hoy:</strong> {{ total_recaudado|default:"$0" }}</p>
+{% else %}
+    <p>No hay vehículos registrados hoy.</p>
+{% endif %}
+
+{% endblock %}
